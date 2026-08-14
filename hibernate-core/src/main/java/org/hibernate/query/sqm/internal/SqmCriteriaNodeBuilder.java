@@ -33,6 +33,9 @@ import java.util.Map;
 import java.util.ServiceLoader;
 import java.util.Set;
 
+import aQute.bnd.annotation.Cardinality;
+import aQute.bnd.annotation.Resolution;
+import aQute.bnd.annotation.spi.ServiceConsumer;
 import org.hibernate.SessionFactory;
 import org.hibernate.dialect.function.AvgFunction;
 import org.hibernate.dialect.function.SumReturnTypeResolver;
@@ -180,6 +183,7 @@ import static org.hibernate.query.sqm.tree.select.SqmDynamicInstantiation.mapIns
  * @author Steve Ebersole
  * @author Yoobin Yoon
  */
+@ServiceConsumer(value = CriteriaBuilderExtension.class, cardinality = Cardinality.MULTIPLE, resolution = Resolution.OPTIONAL)
 public class SqmCriteriaNodeBuilder implements NodeBuilder, Serializable {
 
 	private final String uuid;

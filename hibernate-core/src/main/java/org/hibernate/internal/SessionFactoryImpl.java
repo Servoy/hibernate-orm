@@ -13,6 +13,9 @@ import jakarta.persistence.Query;
 import jakarta.persistence.SynchronizationType;
 import jakarta.persistence.TypedQuery;
 import jakarta.persistence.TypedQueryReference;
+import aQute.bnd.annotation.Cardinality;
+import aQute.bnd.annotation.Resolution;
+import aQute.bnd.annotation.spi.ServiceConsumer;
 import org.hibernate.CustomEntityDirtinessStrategy;
 import org.hibernate.EntityNameResolver;
 import org.hibernate.FlushMode;
@@ -155,6 +158,7 @@ import static org.hibernate.resource.jdbc.spi.PhysicalConnectionHandlingMode.DEL
  * @author Chris Cranford
  */
 // Extended by Hibernate Reactive
+@ServiceConsumer(value = EventMonitor.class, cardinality = Cardinality.MULTIPLE, resolution = Resolution.OPTIONAL)
 public class SessionFactoryImpl implements SessionFactoryImplementor {
 
 	private final String name;

@@ -87,6 +87,9 @@ import org.hibernate.type.spi.TypeConfiguration;
 import org.hibernate.usertype.CompositeUserType;
 
 
+import aQute.bnd.annotation.Cardinality;
+import aQute.bnd.annotation.Resolution;
+import aQute.bnd.annotation.spi.ServiceConsumer;
 import jakarta.persistence.AttributeConverter;
 
 import static org.hibernate.cfg.MappingSettings.XML_MAPPING_ENABLED;
@@ -114,6 +117,8 @@ import static org.hibernate.internal.util.config.ConfigurationHelper.getPreferre
  *
  * @author Steve Ebersole
  */
+@ServiceConsumer(value = AdditionalMappingContributor.class, cardinality = Cardinality.MULTIPLE, resolution = Resolution.OPTIONAL)
+@ServiceConsumer(value = TypeContributor.class, cardinality = Cardinality.MULTIPLE, resolution = Resolution.OPTIONAL)
 public class MetadataBuildingProcess {
 
 	private static final Comparator<TypeContributor> TYPE_CONTRIBUTOR_COMPARATOR = Comparator.comparingInt(
