@@ -1,0 +1,23 @@
+allprojects {
+    // 1. rewrite the mvn group
+    group = 'com.servoy'
+
+    // optional do we want our own version here?
+    // version = "${version}-servoy"
+
+    plugins.withId('maven-publish') {
+        publishing {
+            // 2. for teh groupid
+            publications.withType(MavenPublication).configureEach {
+                groupId = 'com.servoy'
+            }
+
+            repositories {
+                maven {
+                    name = "LocalRemoteDir"
+                    url = uri("file:///C:/m2-repo")
+                }
+            }
+        }
+    }
+}

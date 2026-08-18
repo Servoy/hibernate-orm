@@ -16,10 +16,7 @@ Building
 --------
 To use the modified version of these libs, build using JDK25:
 ```
-./gradlew \
-   :hibernate-core:clean :hibernate-core:publishToMavenLocal \
-   :hibernate-community-dialects:clean :hibernate-community-dialects:publishToMavenLocal \
-   :hibernate-vector:clean :hibernate-vector:publishToMavenLocal
+./gradlew -I publish-target.init.gradle :hibernate-core:clean :hibernate-core:publishAllPublicationsToLocalRemoteDirRepository :hibernate-community-dialects:clean :hibernate-community-dialects:publishAllPublicationsToLocalRemoteDirRepository :hibernate-vector:clean :hibernate-vector:publishAllPublicationsToLocalRemoteDirRepository
 ```
 
 Upload the `hibernate-core`, `hibernate-community-dialects` and `hibernate-vector` jars to the Servoy maven repository.
